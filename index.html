@@ -1,322 +1,169 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>Ghost Hunter</title>
-
-<!-- নতুন যুক্ত করা লোগো (Favicon) কোড -->
-<link rel="icon" type="image/png" sizes="512x512" href="logo.png">
-<link rel="apple-touch-icon" href="logo.png">
-
-<!-- Font Awesome -->
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<title>Welcome to Friends Hub</title>
 
 <style>
-
-/* RESET */
 *{
     margin:0;
     padding:0;
     box-sizing:border-box;
-    font-family:Arial,sans-serif;
 }
 
-/* BODY */
 body{
-    min-height:100vh;
+    width:100%;
+    height:100vh;
+    overflow:hidden;
+    background:#030611;
+    font-family:Arial,sans-serif;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:white;
+}
+
+.loader{
+    position:relative;
+    width:100%;
+    height:100vh;
     display:flex;
     justify-content:center;
     align-items:center;
-    background:#0a0f1c;
-    padding:20px;
-    overflow-x:hidden;
-}
-
-/* BACKGROUND VIDEO */
-.video-background{
-    position:fixed;
-    inset:0;
-    width:100%;
-    height:100%;
-    object-fit:cover;
-    z-index:-1;
-}
-
-/* MAIN CONTAINER */
-.container{
-    width:800px;
-    max-width:100%;
-    min-height:400px;
-    display:flex;
-    border-radius:20px;
     overflow:hidden;
-    box-shadow:0 0 25px #00f7ff;
-    position:relative;
-    z-index:1;
+    background:
+    radial-gradient(circle at center,#101b40 0%,#070b1c 45%,#02040b 100%);
 }
 
-/* LEFT SIDE */
-.left{
-    width:50%;
-    background:#081421;
-    padding:40px;
-    color:white;
-    display:flex;
-    flex-direction:column;
-    justify-content:flex-start;
-}
-
-/* LOGO VIDEO */
-.logo-video{
-    width:calc(100% + 32px);
-    height:151px;
-    margin:-36px -16px -46px -39px;
-    overflow:hidden;
-    position:relative;
-}
-
-.logo-video video{
-    width:100%;
-    height:167%;
-    object-fit:cover;
-}
-
-/* HEADING */
-.left h2{
-    margin-bottom:119px;
-}
-
-.jb{
-    position:relative;
-    top:95px;
-    left:58px;
-    font-size:22px;
-}
-
-/* BUTTON */
-.btn{
-    width:100%;
-    padding:22px 0;
-    margin-top:27px;
-    position:relative;
-    color:#00eaff;
-    background:transparent;
-    border:none;
-    font-size:20px;
-    font-weight:bold;
-    letter-spacing:3px;
-    cursor:pointer;
-    overflow:hidden;
-}
-
-.btn::after{
-    content:"";
+/* Background circles */
+.circle{
     position:absolute;
-    left:-100%;
-    bottom:0;
-    width:100%;
-    height:3px;
-    background:linear-gradient(90deg,transparent,#00eaff,transparent);
-    animation:moveLight 2s linear infinite;
-}
-
-@keyframes moveLight{
-    0%{left:-100%;}
-    100%{left:100%;}
-}
-
-.btn::before{
-    content:"";
-    position:absolute;
-    width:80px;
-    height:80px;
-    background:linear-gradient(90deg,transparent,#00eaff);
+    border:1px solid rgba(0,195,255,.25);
     border-radius:50%;
-    filter:blur(10px);
-    animation:run 4s linear infinite;
+    animation:rotate 12s linear infinite;
 }
 
-@keyframes run{
-    0%{top:0;left:0;}
-    25%{top:0;left:100%;transform:translateX(-100%);}
-    50%{top:100%;left:100%;transform:translate(-100%,-100%);}
-    75%{top:100%;left:0;transform:translateY(-100%);}
-    100%{top:0;left:0;}
+.circle.one{
+    width:350px;
+    height:350px;
 }
 
-.left a{
-    text-decoration:none;
+.circle.two{
+    width:500px;
+    height:500px;
+    border-color:rgba(160,70,255,.2);
+    animation-direction:reverse;
 }
 
-/* RIGHT SIDE */
-.right{
-    width:50%;
-    background:linear-gradient(135deg,#00f7ff,#00c3ff);
-    color:white;
-    display:flex;
-    justify-content:center;
-    align-items:center;
+.circle.three{
+    width:650px;
+    height:650px;
+    border-color:rgba(0,195,255,.1);
+}
+
+@keyframes rotate{
+    from{transform:rotate(0deg);}
+    to{transform:rotate(360deg);}
+}
+
+/* Particles */
+.particle{
+    position:absolute;
+    width:4px;
+    height:4px;
+    background:#00d9ff;
+    border-radius:50%;
+    box-shadow:0 0 12px #00d9ff;
+    animation:float 5s infinite ease-in-out;
+}
+
+@keyframes float{
+    0%,100%{
+        transform:translateY(0);
+        opacity:.2;
+    }
+    50%{
+        transform:translateY(-100px);
+        opacity:1;
+    }
+}
+
+/* Welcome text */
+.welcome{
+    position:relative;
+    z-index:5;
     text-align:center;
-    padding:20px;
+    transform:scale(.02);
+    opacity:0;
+    animation:zoom 3s cubic-bezier(.15,.8,.25,1) forwards;
 }
 
-.right h1{
-    font-size:66px;
-    margin-bottom:2px;
+.welcome h1{
+    font-size:clamp(35px,8vw,90px);
+    font-weight:900;
+    letter-spacing:5px;
+    background:linear-gradient(
+        90deg,
+        #00eaff,
+        #ffffff,
+        #9c5cff,
+        #00eaff
+    );
+    background-size:300%;
+    -webkit-background-clip:text;
+    background-clip:text;
+    color:transparent;
+    animation:gradient 3s linear infinite;
+    filter:drop-shadow(0 0 20px rgba(0,220,255,.7));
 }
 
-.right h2{
-    font-size:66px;
-    margin-bottom:67px;
+.welcome p{
+    margin-top:20px;
+    font-size:14px;
+    letter-spacing:7px;
+    color:#a5dfff;
+    text-shadow:0 0 15px #00bfff;
+    opacity:0;
+    animation:show 1s 1.5s forwards;
 }
 
-.right p{
-    font-size:24px;
+@keyframes zoom{
+    0%{
+        transform:scale(.02);
+        opacity:0;
+        filter:blur(20px);
+    }
+    50%{
+        opacity:1;
+    }
+    100%{
+        transform:scale(1);
+        opacity:1;
+        filter:blur(0);
+    }
 }
 
-/* TABLET */
-@media(max-width:768px){
-
-    body{
-        padding:15px;
-    }
-
-    .container{
-        width:100%;
-        min-height:350px;
-    }
-
-    .left{
-        padding:25px;
-    }
-
-    .right h1{
-        font-size:clamp(28px,6vw,48px);
-    }
-
-    .right h2{
-        font-size:clamp(30px,6vw,48px);
-    }
-
-    .right p{
-        font-size:20px;
-    }
-
-    .jb{
-        left:0;
-        top:85px;
-        font-size:17px;
-        text-align:center;
-    }
-
-    .logo-video{
-        height:120px;
-    }
-
-    .left h2{
-        margin-bottom:100px;
-    }
-
-    .btn{
-        font-size:17px;
-    }
-
+@keyframes gradient{
+    to{background-position:300% center;}
 }
 
-/* MOBILE */
-@media(max-width:480px){
-
-    body{
-        padding:15px;
-    }
-
-    .container{
-        width:100%;
-        min-height:300px;
-        border-radius:15px;
-    }
-
-    .left{
-        padding:18px 12px;
-    }
-
-    .right{
-        padding:10px;
-    }
-
-    .logo-video{
-        width:calc(100% + 20px);
-        height:90px;
-        margin:-15px -10px -25px -10px;
-    }
-
-    .logo-video video{
-        height:167%;
-    }
-
-    .jb{
-        top:60px;
-        left:0;
-        font-size:12px;
-        text-align:center;
-        white-space:nowrap;
-    }
-
-    .left h2{
-        margin-bottom:65px;
-    }
-
-    .btn{
-        font-size:13px;
-        letter-spacing:1px;
-        padding:15px 0;
-        margin-top:15px;
-    }
-
-    .right h1{
-        font-size:clamp(20px,6vw,30px);
-    }
-
-    .right h2{
-        font-size:clamp(22px,6vw,32px);
-        margin-bottom:30px;
-    }
-
-    .right p{
-        font-size:15px;
-    }
-
+@keyframes show{
+    to{opacity:1;}
 }
 
-/* EXTRA SMALL MOBILE */
-@media(max-width:350px){
+/* Final screen transition */
+.loader.exit{
+    animation:exit .8s forwards;
+}
 
-    .container{
-        min-height:260px;
+@keyframes exit{
+    to{
+        opacity:0;
+        transform:scale(1.5);
+        filter:blur(20px);
     }
-
-    .jb{
-        font-size:10px;
-    }
-
-    .right h1{
-        font-size:19px;
-    }
-
-    .right h2{
-        font-size:20px;
-    }
-
-    .right p{
-        font-size:13px;
-    }
-
-    .btn{
-        font-size:11px;
-    }
-
 }
 
 </style>
@@ -324,48 +171,46 @@ body{
 
 <body>
 
-<!-- MAIN CONTAINER -->
-<div class="container">
+<div class="loader" id="loader">
 
-    <!-- LEFT SIDE -->
-    <div class="left">
+    <div class="circle one"></div>
+    <div class="circle two"></div>
+    <div class="circle three"></div>
 
-        <!-- LOGO VIDEO -->
-        <div class="logo-video">
-            <video autoplay muted loop playsinline>
-                <source src="logo2.mp4" type="video/mp4">
-                আপনার ব্রাউজার ভিডিও সাপোর্ট করছে না।
-            </video>
-        </div>
-
-        <h2 class="jb">DIGNITARIES LIST</h2>
-
-        <a href="Main page/main.html">
-            <button class="btn">Let's Go</button>
-        </a>
-
-    </div>
-
-    <!-- RIGHT SIDE -->
-    <div class="right">
-
-        <div>
-            <h1>WELCOME</h1>
-
-            <h2>
-                <p>to<br>Friends Hub</p>
-            </h2>
-        </div>
-
+    <div class="welcome">
+        <h1>WELCOME</h1>
+        <h1>TO FRIENDS HUB</h1>
+        <p>YOUR FRIENDS. YOUR WORLD.</p>
     </div>
 
 </div>
 
-<!-- BACKGROUND VIDEO -->
-<video class="video-background" autoplay muted loop playsinline>
-    <source src="login bg.mp4" type="video/mp4">
-    আপনার ব্রাউজার ভিডিও সাপোর্ট করছে না।
-</video>
+<script>
+
+// Create floating particles
+for(let i=0;i<70;i++){
+    let p=document.createElement("div");
+    p.className="particle";
+
+    p.style.left=Math.random()*100+"%";
+    p.style.top=Math.random()*100+"%";
+    p.style.animationDelay=Math.random()*5+"s";
+    p.style.animationDuration=(3+Math.random()*5)+"s";
+
+    document.getElementById("loader").appendChild(p);
+}
+
+// Redirect to main website
+setTimeout(()=>{
+    document.getElementById("loader").classList.add("exit");
+
+    setTimeout(()=>{
+        window.location.href="Main page/main.html";
+    },800);
+
+},3500);
+
+</script>
 
 </body>
 </html>
