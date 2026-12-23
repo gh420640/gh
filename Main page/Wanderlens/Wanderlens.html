@@ -4,15 +4,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
 <title>Galaxy Hub</title>
 
 <style>
-
-/* =========================
-   GLOBAL
-========================= */
-
+/* GLOBAL */
 * {
     margin: 0;
     padding: 0;
@@ -45,11 +40,7 @@ body {
     background-attachment: fixed;
 }
 
-
-/* =========================
-   ANIMATED STARS
-========================= */
-
+/* ANIMATED STARS */
 .stars {
     position: fixed;
     inset: 0;
@@ -84,11 +75,7 @@ body {
     }
 }
 
-
-/* =========================
-   BACKGROUND GLOW
-========================= */
-
+/* BACKGROUND GLOW */
 .glow {
     position: fixed;
     width: 350px;
@@ -125,11 +112,7 @@ body {
     }
 }
 
-
-/* =========================
-   HEADER
-========================= */
-
+/* HEADER */
 header {
     text-align: center;
     padding: 75px 15px 45px;
@@ -168,7 +151,6 @@ header {
 
 header h1 {
     margin-top: 25px;
-
     font-size: clamp(35px, 7vw, 65px);
     font-weight: 800;
     letter-spacing: 5px;
@@ -194,11 +176,7 @@ header p {
     letter-spacing: 3px;
 }
 
-
-/* =========================
-   SECTION TITLE
-========================= */
-
+/* SECTION TITLE */
 .section-title {
     text-align: center;
     margin-bottom: 30px;
@@ -216,11 +194,7 @@ header p {
     font-size: 12px;
 }
 
-
-/* =========================
-   MAIN CONTAINER
-========================= */
-
+/* MAIN CONTAINER */
 .container {
     width: min(1050px, 92%);
     margin: auto;
@@ -231,9 +205,7 @@ header p {
     gap: 25px;
 
     border-radius: 32px;
-
     background: rgba(255, 255, 255, .035);
-
     border: 1px solid rgba(168, 85, 247, .2);
 
     backdrop-filter: blur(20px);
@@ -244,11 +216,7 @@ header p {
         inset 0 0 30px rgba(168, 85, 247, .035);
 }
 
-
-/* =========================
-   CARD
-========================= */
-
+/* CARD */
 .card {
     position: relative;
     min-height: 220px;
@@ -264,9 +232,7 @@ header p {
     color: var(--text);
 
     overflow: hidden;
-
     border-radius: 25px;
-
     border: 1px solid rgba(168, 85, 247, .4);
 
     background:
@@ -288,16 +254,12 @@ header p {
         box-shadow .35s ease;
 }
 
-
 /* LIGHT EFFECT */
-
 .card::before {
     content: "";
     position: absolute;
-
     width: 180%;
     height: 100%;
-
     top: -100%;
     left: -100%;
 
@@ -317,12 +279,9 @@ header p {
     left: 100%;
 }
 
-
 /* HOVER */
-
 .card:hover {
     transform: translateY(-9px) scale(1.015);
-
     border-color: #c084fc;
 
     box-shadow:
@@ -340,11 +299,7 @@ header p {
     outline-offset: 4px;
 }
 
-
-/* =========================
-   CARD ICON
-========================= */
-
+/* CARD ICON */
 .icon {
     position: relative;
     z-index: 1;
@@ -357,7 +312,6 @@ header p {
     justify-content: center;
 
     font-size: 38px;
-
     border-radius: 23px;
 
     background: linear-gradient(
@@ -372,17 +326,12 @@ header p {
         0 0 25px rgba(168, 85, 247, .2);
 }
 
-
-/* =========================
-   CARD TEXT
-========================= */
-
+/* CARD TEXT */
 .card h2 {
     position: relative;
     z-index: 1;
 
     margin-top: 20px;
-
     font-size: clamp(21px, 3vw, 28px);
     letter-spacing: 2px;
 
@@ -397,31 +346,24 @@ header p {
     z-index: 1;
 
     margin-top: 9px;
-
     color: var(--muted);
     font-size: 12px;
     letter-spacing: 1px;
 }
 
+/* HIDDEN BOXES */
 
-/* =========================
-   HIDDEN BOXES
-========================= */
+/* 2nd box visible */
+.hidden-box-02 {
+    display: flex;
+}
 
-/* 
-   Hidden boxes are ready in the code.
-   To show a box, remove display:none.
-*/
-
-.hidden-box {
+/* 3rd box hidden */
+.hidden-box-03 {
     display: none;
 }
 
-
-/* =========================
-   FOOTER
-========================= */
-
+/* FOOTER */
 footer {
     text-align: center;
     padding: 45px 15px 30px;
@@ -435,11 +377,7 @@ footer span {
     color: #c084fc;
 }
 
-
-/* =========================
-   MOBILE
-========================= */
-
+/* MOBILE */
 @media (max-width: 600px) {
 
     header {
@@ -504,9 +442,7 @@ footer span {
     }
 }
 
-
 /* REDUCED MOTION */
-
 @media (prefers-reduced-motion: reduce) {
 
     *,
@@ -517,22 +453,18 @@ footer span {
         transition-duration: .01ms !important;
     }
 }
-
 </style>
 </head>
 
 <body>
 
 <!-- BACKGROUND -->
-
 <div class="stars" id="stars"></div>
 
 <div class="glow one"></div>
 <div class="glow two"></div>
 
-
 <!-- HEADER -->
-
 <header>
 
     <div class="logo">🌌</div>
@@ -543,9 +475,7 @@ footer span {
 
 </header>
 
-
 <!-- SECTION -->
-
 <div class="section-title">
 
     <h2>✦ EXPLORE ✦</h2>
@@ -554,17 +484,13 @@ footer span {
 
 </div>
 
-
 <!-- MAIN BOXES -->
-
 <main class="container">
 
-
     <!-- BOX 1 : GALAXY -->
-
     <a href="https://script.google.com/macros/s/AKfycbz192zw_5Tei5CI0dyTSrJ8kAf1bnfLo7V9YkdyKP4Uv9DN-MPGkKEuyQMmyw028tPDZg/exec" class="card">
 
-        <div class="icon">🌌</div>
+        <div class="icon">🖼️</div>
 
         <h2>Galaxy</h2>
 
@@ -572,23 +498,19 @@ footer span {
 
     </a>
 
+    <!-- BOX 2 : VISIBLE -->
+    <a href="https://bulu-tutu.auraffx.bond/" class="card hidden-box-02">
 
-    <!-- BOX 2 : HIDDEN -->
+        <div class="icon">🔗</div>
 
-    <a href="Hidden02/Hidden02.html" class="card hidden-box">
+        <h2>bulu-tutu</h2>
 
-        <div class="icon">✨</div>
-
-        <h2>Hidden Box 02</h2>
-
-        <p>Coming Soon</p>
+       
 
     </a>
 
-
     <!-- BOX 3 : HIDDEN -->
-
-    <a href="Hidden03/Hidden03.html" class="card hidden-box">
+    <a href="Hidden03/Hidden03.html" class="card hidden-box-03">
 
         <div class="icon">🚀</div>
 
@@ -598,21 +520,16 @@ footer span {
 
     </a>
 
-
 </main>
 
-
 <!-- FOOTER -->
-
 <footer>
 
     © 2026 <span>GALAXY HUB</span> • All Rights Reserved
 
 </footer>
 
-
 <!-- STAR ANIMATION SCRIPT -->
-
 <script>
 
 const stars = document.getElementById("stars");
@@ -624,7 +541,6 @@ for (let i = 0; i < totalStars; i++) {
     const star = document.createElement("span");
 
     star.style.left = Math.random() * 100 + "%";
-
     star.style.top = Math.random() * 100 + "%";
 
     const size = 1 + Math.random() * 2.5;
