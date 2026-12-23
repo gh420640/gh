@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -59,7 +60,6 @@ body {
     position: absolute;
     top: 0;
 
-    /* left, width, height, duration, delay are set by the script below */
     border-radius: 50% 50% 50% 50% / 20% 20% 80% 80%;
 
     background: linear-gradient(
@@ -355,7 +355,7 @@ footer {
 
 <body>
 
-    <!-- RAIN BACKGROUND (drops are created by the script at the bottom) -->
+    <!-- RAIN BACKGROUND -->
 
     <div class="bg"></div>
 
@@ -371,11 +371,23 @@ footer {
 
     <main class="container">
 
+        <!-- 1. DMKB -->
+
         <a href="DMKB/DMKB.HTML" class="card">
             <div class="icon">📚</div>
             <h2>DMKB</h2>
         </a>
 
+
+        <!-- 2. WANDERLENS (NEW BOX) -->
+
+        <a href="Wanderlens/Wanderlens.html" class="card">
+            <div class="icon">🧭</div>
+            <h2>Wanderlens</h2>
+        </a>
+
+
+        <!-- 3. GAMES -->
 
         <a href="Game/Game.html" class="card">
             <div class="icon">🎮</div>
@@ -383,17 +395,23 @@ footer {
         </a>
 
 
+        <!-- 4. ENTERTAINMENT -->
+
         <a href="Entertainment/Entertainment.html" class="card">
             <div class="icon">🎬</div>
             <h2>Entertainment</h2>
         </a>
 
 
+        <!-- 5. APPS HUB -->
+
         <a href="apps/a.html" class="card">
             <div class="icon">⚡</div>
             <h2>Apps Hub</h2>
         </a>
 
+
+        <!-- 6. ASSOCIATION -->
 
         <a href="association/a.html" class="card">
             <div class="icon">🏛️</div>
@@ -414,13 +432,13 @@ footer {
 
     <script>
         var bg = document.querySelector('.bg');
-        var DROPS = window.innerWidth < 600 ? 40 : 80;   // change this number for more/less rain
+        var DROPS = window.innerWidth < 600 ? 40 : 80;
 
         for (var i = 0; i < DROPS; i++) {
             var d = document.createElement('span');
-            var w = 1.5 + Math.random() * 2;             // width in px
-            var h = 14 + Math.random() * 22;             // length in px
-            var dur = 0.7 + Math.random() * 0.9;         // fall time in seconds (smaller = faster)
+            var w = 1.5 + Math.random() * 2;
+            var h = 14 + Math.random() * 22;
+            var dur = 0.7 + Math.random() * 0.9;
 
             d.style.left = Math.random() * 100 + '%';
             d.style.width = w + 'px';
