@@ -4,18 +4,24 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#090d1b">
-<title>Our Members | Contact Directory</title>
+<meta name="theme-color" content="#070b19">
+
+<title>Our Members | Premium Directory</title>
 
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
 <style>
 :root{
- --bg:#080c19;
- --line:rgba(153,177,255,.16);
- --cyan:#58e6ff;
- --purple:#a78bfa;
- --muted:#9ba8c8;
+ --bg:#070b19;
+ --panel:#101a35;
+ --cyan:#52eaff;
+ --purple:#a56bff;
+ --muted:#91a1c5;
+ --line:rgba(120,160,255,.19);
+ --green:#20d98b;
+ --blue:#1877f2;
 }
 
 *{
@@ -28,49 +34,667 @@ html{scroll-behavior:smooth}
 
 body{
  min-height:100vh;
- color:#f4f7ff;
- background:
- radial-gradient(ellipse at 15% 5%,#19244a 0,transparent 38%),
- radial-gradient(ellipse at 90% 30%,#241747 0,transparent 35%),
- var(--bg);
+ color:#fff;
  font-family:'Outfit','Hind Siliguri',sans-serif;
+ background:
+ radial-gradient(ellipse at 15% 5%,#172d61 0,transparent 35%),
+ radial-gradient(ellipse at 90% 35%,#29144e 0,transparent 32%),
+ radial-gradient(ellipse at 50% 100%,#10234d 0,transparent 35%),
+ var(--bg);
  overflow-x:hidden;
 }
 
-body:before,body:after{
- content:"";
+/* BACKGROUND EFFECT */
+
+.orb{
  position:fixed;
- width:340px;
- height:340px;
+ width:350px;
+ height:350px;
  border-radius:50%;
- filter:blur(90px);
+ filter:blur(110px);
  opacity:.16;
  pointer-events:none;
  z-index:-1;
- animation:float 12s ease-in-out infinite alternate;
+ animation:orbMove 14s ease-in-out infinite alternate;
 }
 
-body:before{
- background:#15c8e8;
- top:15%;
- left:-160px;
+.orb.one{
+ background:#00cfff;
+ left:-180px;
+ top:20%;
 }
 
-body:after{
- background:#8957ff;
- right:-150px;
- bottom:5%;
+.orb.two{
+ background:#963cff;
+ right:-170px;
+ bottom:10%;
  animation-delay:-5s;
 }
 
-@keyframes float{
- to{transform:translate(90px,-65px) scale(1.2)}
+@keyframes orbMove{
+ to{transform:translate(100px,-80px) scale(1.2)}
 }
+
+.stars{
+ position:fixed;
+ inset:0;
+ pointer-events:none;
+ z-index:-1;
+ background-image:
+ radial-gradient(1px 1px at 10% 20%,#ffffff80 50%,transparent),
+ radial-gradient(1px 1px at 30% 70%,#ffffff70 50%,transparent),
+ radial-gradient(2px 2px at 70% 15%,#ffffff70 50%,transparent),
+ radial-gradient(1px 1px at 85% 65%,#ffffff70 50%,transparent),
+ radial-gradient(1px 1px at 50% 40%,#ffffff60 50%,transparent);
+ background-size:250px 250px;
+ opacity:.5;
+}
+
+/* HEADER */
+
+.header{
+ position:relative;
+ width:100%;
+ border-bottom:1px solid var(--line);
+ background:#080e20d9;
+ backdrop-filter:blur(20px);
+}
+
+.nav{
+ max-width:1250px;
+ margin:auto;
+ min-height:76px;
+ padding:12px 25px;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:15px;
+}
+
+.brand{
+ display:flex;
+ align-items:center;
+ gap:13px;
+}
+
+.brand-icon{
+ width:48px;
+ height:48px;
+ display:grid;
+ place-items:center;
+ border-radius:15px;
+ color:#fff;
+ font-size:23px;
+ background:linear-gradient(135deg,#08bde7,#7451ed);
+ box-shadow:0 0 25px #16c9ff40;
+}
+
+.brand-title{
+ font-size:22px;
+ font-weight:800;
+ letter-spacing:-.7px;
+}
+
+.brand-sub{
+ color:#9cafd9;
+ font-size:11px;
+ letter-spacing:1px;
+}
+
+.nav-right{
+ display:flex;
+ align-items:center;
+ gap:24px;
+ color:#9daed6;
+ font-size:13px;
+}
+
+.nav-right span{
+ display:flex;
+ align-items:center;
+ gap:8px;
+}
+
+.nav-right .active{
+ color:var(--cyan);
+}
+
+/* MAIN */
+
+.wrap{
+ width:min(1200px,94%);
+ margin:auto;
+ padding:48px 0 45px;
+}
+
+/* HERO */
+
+.hero{
+ text-align:center;
+ position:relative;
+ animation:rise .8s both;
+}
+
+.eyebrow{
+ display:inline-flex;
+ align-items:center;
+ gap:9px;
+ padding:9px 17px;
+ border:1px solid #48dfff55;
+ border-radius:40px;
+ background:#0d1c36;
+ color:#7cecff;
+ font-size:11px;
+ font-weight:700;
+ letter-spacing:2px;
+ box-shadow:0 0 20px #1fcfff12;
+}
+
+.pulse{
+ width:8px;
+ height:8px;
+ border-radius:50%;
+ background:#48e8bc;
+ box-shadow:0 0 12px #48e8bc;
+ animation:pulse 1.6s infinite;
+}
+
+@keyframes pulse{
+ 50%{opacity:.4;box-shadow:0 0 3px #48e8bc}
+}
+
+h1{
+ font-size:clamp(39px,7vw,76px);
+ font-weight:800;
+ letter-spacing:-3px;
+ line-height:1.1;
+ margin:20px 0 12px;
+}
+
+h1 span{
+ background:linear-gradient(100deg,#fff,#53eaff 48%,#bc91ff);
+ color:transparent;
+ background-clip:text;
+ -webkit-background-clip:text;
+}
+
+.subtitle{
+ font-family:'Hind Siliguri',sans-serif;
+ color:#aab9d9;
+ font-size:17px;
+}
+
+/* STATS */
+
+.stats{
+ display:flex;
+ justify-content:center;
+ gap:14px;
+ flex-wrap:wrap;
+ margin:28px 0 35px;
+}
+
+.stat{
+ min-width:155px;
+ display:flex;
+ align-items:center;
+ gap:12px;
+ padding:13px 18px;
+ border:1px solid var(--line);
+ border-radius:17px;
+ background:linear-gradient(135deg,#162443dd,#10162bdd);
+ box-shadow:0 10px 30px #0002;
+ transition:.3s;
+}
+
+.stat:hover{
+ transform:translateY(-4px);
+ border-color:#62dfff77;
+}
+
+.stat-icon{
+ width:40px;
+ height:40px;
+ border-radius:12px;
+ display:grid;
+ place-items:center;
+ font-size:18px;
+ color:#5ceaff;
+ background:#42dfff13;
+}
+
+.stat:nth-child(2) .stat-icon{
+ color:#c18bff;
+ background:#ad7bff17;
+}
+
+.stat:nth-child(3) .stat-icon{
+ color:#42e8b4;
+ background:#42e8b417;
+}
+
+.stat-info{
+ text-align:left;
+}
+
+.stat-info strong{
+ display:block;
+ font-size:21px;
+ line-height:1.2;
+}
+
+.stat-info small{
+ color:#9aabcf;
+ font-size:11px;
+}
+
+/* SEARCH */
+
+.search-area{
+ max-width:850px;
+ margin:0 auto 35px;
+}
+
+.search-box{
+ display:flex;
+ align-items:center;
+ gap:12px;
+ padding:7px 8px 7px 20px;
+ border:1px solid #6486ff65;
+ border-radius:18px;
+ background:#0c1530ed;
+ box-shadow:0 0 25px #4279ff13,0 12px 35px #0003;
+ transition:.3s;
+}
+
+.search-box:focus-within{
+ border-color:#5de9ff;
+ box-shadow:0 0 0 4px #58e6ff12,0 0 25px #58e6ff20;
+}
+
+.search-box i{
+ color:#94a8d4;
+ font-size:19px;
+}
+
+.search-box input{
+ flex:1;
+ min-width:0;
+ height:43px;
+ border:none;
+ outline:none;
+ background:transparent;
+ color:#fff;
+ font:500 14px 'Hind Siliguri',sans-serif;
+}
+
+.search-box input::placeholder{
+ color:#8292b6;
+}
+
+.search-btn{
+ border:none;
+ padding:12px 23px;
+ border-radius:13px;
+ color:white;
+ font-weight:700;
+ background:linear-gradient(110deg,#7b38ef,#2769ff);
+ cursor:pointer;
+ box-shadow:0 5px 18px #5945ff44;
+}
+
+/* SECTION TITLE */
+
+.section-heading{
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:15px;
+ margin-bottom:19px;
+}
+
+.section-heading h2{
+ font-size:19px;
+ font-weight:700;
+}
+
+.section-heading h2 i{
+ color:var(--cyan);
+ margin-right:8px;
+}
+
+.result-count{
+ font-size:12px;
+ color:#a1b0d2;
+}
+
+/* MEMBER GRID */
+
+.grid{
+ display:grid;
+ grid-template-columns:repeat(4,minmax(0,1fr));
+ gap:19px;
+}
+
+/* MEMBER CARD */
+
+.card{
+ position:relative;
+ overflow:hidden;
+ isolation:isolate;
+ padding:19px 16px 16px;
+ border-radius:23px;
+ border:1px solid #617cff55;
+ background:
+ linear-gradient(145deg,#15284beF,#0b1530f5);
+ box-shadow:0 12px 35px #0004;
+ text-align:center;
+ animation:rise .6s both;
+ transition:transform .35s,border-color .35s,box-shadow .35s;
+}
+
+.card:nth-child(even){
+ border-color:#8065ff55;
+}
+
+.card:before{
+ content:"";
+ position:absolute;
+ inset:0;
+ background:linear-gradient(135deg,#48eaff12,transparent 45%,#a56bff13);
+ z-index:-1;
+ pointer-events:none;
+}
+
+.card:hover{
+ transform:translateY(-7px);
+ border-color:#59eaff;
+ box-shadow:0 15px 45px #0006,0 0 25px #4ceaff17;
+}
+
+.card:after{
+ content:"";
+ position:absolute;
+ top:-60px;
+ right:-60px;
+ width:120px;
+ height:120px;
+ border:1px solid #70aaff24;
+ border-radius:50%;
+ pointer-events:none;
+}
+
+.card-number{
+ position:absolute;
+ top:13px;
+ right:13px;
+ width:34px;
+ height:29px;
+ display:grid;
+ place-items:center;
+ border-radius:10px;
+ background:linear-gradient(135deg,#1768ff,#842cff);
+ font-size:12px;
+ font-weight:800;
+ box-shadow:0 0 15px #5a50ff66;
+}
+
+.online{
+ position:absolute;
+ top:19px;
+ left:15px;
+ display:flex;
+ align-items:center;
+ gap:5px;
+ color:#8fa8ce;
+ font-size:9px;
+}
+
+.online:before{
+ content:"";
+ width:6px;
+ height:6px;
+ border-radius:50%;
+ background:#3de7a5;
+ box-shadow:0 0 8px #3de7a5;
+}
+
+/* PROFILE */
+
+.avatar-wrap{
+ width:112px;
+ height:112px;
+ padding:4px;
+ margin:5px auto 14px;
+ border-radius:50%;
+ background:linear-gradient(135deg,#50eaff,#8d57ff,#50eaff);
+ box-shadow:0 0 20px #48dcff44;
+ transition:transform .4s,box-shadow .4s;
+}
+
+.card:hover .avatar-wrap{
+ transform:scale(1.06);
+ box-shadow:0 0 30px #58eaff77;
+}
+
+.avatar{
+ width:100%;
+ height:100%;
+ border-radius:50%;
+ overflow:hidden;
+ display:grid;
+ place-items:center;
+ background:linear-gradient(135deg,#173e69,#6944a9);
+ color:white;
+ font-size:30px;
+ font-weight:800;
+}
+
+.avatar img{
+ width:100%;
+ height:100%;
+ object-fit:cover;
+}
+
+.member-name{
+ min-height:43px;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ font-size:14px;
+ font-weight:700;
+ line-height:1.4;
+ overflow-wrap:anywhere;
+}
+
+.phone-number{
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ gap:8px;
+ color:#c2d0f4;
+ font-size:14px;
+ font-weight:500;
+ margin:8px 0 17px;
+ letter-spacing:.3px;
+}
+
+.phone-number i{
+ color:#65dfff;
+}
+
+/* SOCIAL BUTTONS */
+
+.socials{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:8px;
+}
+
+.action{
+ min-height:37px;
+ border-radius:30px;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ gap:7px;
+ text-decoration:none;
+ font-size:11px;
+ font-weight:700;
+ cursor:pointer;
+ transition:.25s;
+ border:1px solid transparent;
+}
+
+.action:hover{
+ transform:translateY(-2px);
+ filter:brightness(1.15);
+}
+
+.whatsapp{
+ color:white;
+ background:linear-gradient(135deg,#087d48,#0aaf64);
+ border-color:#2be99a66;
+ box-shadow:0 3px 12px #05a65a22;
+}
+
+.facebook{
+ color:white;
+ background:linear-gradient(135deg,#1556c7,#2384ff);
+ border-color:#70aaff55;
+ box-shadow:0 3px 12px #1768ff22;
+}
+
+.call-btn{
+ color:#d9e5ff;
+ background:#111f3e;
+ border-color:#ffffff1b;
+}
+
+.copy-btn{
+ color:#d9e5ff;
+ background:#111f3e;
+ border-color:#ffffff1b;
+}
+
+.action i{
+ font-size:14px;
+}
+
+/* PAGINATION */
+
+.pagination{
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ gap:8px;
+ margin-top:32px;
+}
+
+.page-btn{
+ min-width:39px;
+ height:39px;
+ padding:0 12px;
+ border-radius:12px;
+ border:1px solid #40568c88;
+ background:#101a35;
+ color:#bdcafa;
+ cursor:pointer;
+ font:600 13px 'Outfit',sans-serif;
+ transition:.25s;
+}
+
+.page-btn:hover,
+.page-btn.active{
+ color:white;
+ border-color:#8a55ff;
+ background:linear-gradient(135deg,#7132e8,#304dff);
+ box-shadow:0 0 16px #794bff55;
+}
+
+.page-btn:disabled{
+ opacity:.35;
+ cursor:not-allowed;
+}
+
+/* EMPTY */
+
+.empty{
+ grid-column:1/-1;
+ padding:65px 15px;
+ text-align:center;
+ border:1px dashed #647dbb66;
+ border-radius:20px;
+ background:#111b34aa;
+}
+
+.empty i{
+ display:block;
+ font-size:38px;
+ color:#8a9dc5;
+ margin-bottom:15px;
+}
+
+.empty p{
+ color:#aab9d7;
+ font-family:'Hind Siliguri',sans-serif;
+}
+
+/* FOOTER */
+
+.footer{
+ position:relative;
+ border-top:1px solid var(--line);
+ margin-top:55px;
+ background:#080d20a6;
+}
+
+.footer-inner{
+ max-width:1200px;
+ margin:auto;
+ min-height:75px;
+ padding:15px 20px;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:15px;
+ color:#aab8d8;
+ font-size:12px;
+}
+
+.footer-text{
+ letter-spacing:3px;
+ text-align:center;
+ font-size:12px;
+ color:#a9bcf3;
+ font-weight:600;
+}
+
+.footer-icons{
+ display:flex;
+ gap:15px;
+ font-size:19px;
+}
+
+.footer-icons i{
+ transition:.2s;
+}
+
+.footer-icons i:hover{
+ color:var(--cyan);
+ transform:translateY(-3px);
+}
+
+.footer-love{
+ color:#a68bff;
+}
+
+/* ANIMATION */
 
 @keyframes rise{
  from{
   opacity:0;
-  transform:translateY(22px);
+  transform:translateY(18px);
  }
  to{
   opacity:1;
@@ -78,615 +702,765 @@ body:after{
  }
 }
 
-.wrap{
- width:min(1180px,92%);
- margin:auto;
- padding:48px 0 60px;
-}
+/* RESPONSIVE */
 
-.hero{
- text-align:center;
- margin-bottom:30px;
- animation:rise .8s both;
-}
-
-.eyebrow{
- display:inline-flex;
- align-items:center;
- gap:8px;
- padding:8px 14px;
- border:1px solid var(--line);
- border-radius:30px;
- background:#ffffff08;
- color:#b9c9f5;
- font-size:12px;
- letter-spacing:2px;
-}
-
-.pulse{
- width:7px;
- height:7px;
- border-radius:50%;
- background:#5df0c1;
- box-shadow:0 0 12px #5df0c1;
-}
-
-h1{
- font-size:clamp(34px,6vw,64px);
- line-height:1.05;
- margin:19px 0 10px;
- font-weight:800;
- letter-spacing:-2px;
-}
-
-h1 span{
- background:linear-gradient(100deg,#fff 10%,#69eaff 48%,#b69aff 90%);
- -webkit-background-clip:text;
- background-clip:text;
- color:transparent;
-}
-
-.sub{
- color:var(--muted);
- font-family:'Hind Siliguri',sans-serif;
- font-size:16px;
-}
-
-.stats{
- display:flex;
- justify-content:center;
- gap:12px;
- margin:25px 0 30px;
- flex-wrap:wrap;
-}
-
-.stat{
- border:1px solid var(--line);
- background:#ffffff08;
- padding:10px 17px;
- border-radius:13px;
- color:#b8c7e9;
- font-size:13px;
-}
-
-.stat b{
- color:#fff;
- font-size:17px;
- margin-right:5px;
-}
-
-.toolbar{
- display:flex;
- gap:12px;
- max-width:720px;
- margin:0 auto 28px;
-}
-
-.search{
- flex:1;
- position:relative;
-}
-
-.search span{
- position:absolute;
- left:17px;
- top:50%;
- transform:translateY(-50%);
- color:#91a2cb;
- font-size:22px;
-}
-
-input[type=search]{
- width:100%;
- height:52px;
- border-radius:15px;
- border:1px solid var(--line);
- background:#111a31cc;
- color:white;
- padding:0 18px 0 48px;
- outline:none;
- font:500 14px 'Outfit',sans-serif;
- transition:.25s;
-}
-
-input[type=search]:focus{
- border-color:#58e6ff88;
- box-shadow:0 0 0 4px #58e6ff12;
-}
-
-.grid{
- display:grid;
- grid-template-columns:repeat(auto-fill,minmax(245px,1fr));
- gap:17px;
-}
-
-.card{
- position:relative;
- isolation:isolate;
- overflow:hidden;
- border:1px solid var(--line);
- border-radius:21px;
- padding:19px;
- background:linear-gradient(145deg,rgba(27,38,68,.92),rgba(13,19,37,.88));
- box-shadow:0 12px 35px #0003;
- animation:rise .65s both;
- transition:transform .35s,border-color .35s,box-shadow .35s;
-}
-
-.card:before{
- content:"";
- position:absolute;
- inset:-1px;
- z-index:-1;
- opacity:0;
- background:linear-gradient(120deg,#58e6ff33,transparent 40%,#a78bfa33);
- transition:opacity .35s;
-}
-
-.card:hover{
- transform:translateY(-7px);
- border-color:#7ceaff77;
- box-shadow:0 18px 45px #0006,0 0 28px #58e6ff13;
-}
-
-.card:hover:before{opacity:1}
-
-.card:after{
- content:"";
- position:absolute;
- width:130px;
- height:130px;
- border:1px solid #91aaff18;
- border-radius:50%;
- right:-75px;
- top:-75px;
- transition:transform .5s;
-}
-
-.card:hover:after{
- transform:scale(2.2);
-}
-
-.top{
- display:flex;
- align-items:center;
- gap:13px;
- position:relative;
-}
-
-.avatar{
- width:58px;
- height:58px;
- flex:0 0 58px;
- border-radius:17px;
- overflow:hidden;
- display:grid;
- place-items:center;
- background:linear-gradient(135deg,#1bbed1,#7958dc);
- border:1px solid #ffffff30;
- box-shadow:0 5px 18px #0004;
- color:white;
- font-size:21px;
- font-weight:700;
-}
-
-.avatar img{
- width:100%;
- height:100%;
- object-fit:cover;
- display:block;
-}
-
-.meta{
- min-width:0;
- flex:1;
-}
-
-.num{
- font-size:11px;
- color:#70e7f7;
- letter-spacing:2px;
- font-weight:700;
-}
-
-.name{
- font-size:15px;
- font-weight:700;
- line-height:1.35;
- margin-top:5px;
- overflow-wrap:anywhere;
- min-height:40px;
-}
-
-.rule{
- height:1px;
- background:linear-gradient(90deg,#65eaff33,transparent);
- margin:17px 0 13px;
-}
-
-.phone-label{
- font-size:10px;
- letter-spacing:1.7px;
- color:#8999bd;
- margin-bottom:7px;
-}
-
-.phone{
- display:flex;
- align-items:center;
- justify-content:space-between;
- gap:8px;
- text-decoration:none;
- color:#fff;
- font-size:17px;
- font-weight:600;
- letter-spacing:.4px;
- padding:11px 12px;
- border-radius:12px;
- background:#080f20;
- border:1px solid #ffffff0d;
- transition:.25s;
-}
-
-.phone:hover{
- background:#102a3a;
- border-color:#58e6ff88;
- color:#77edff;
- box-shadow:0 0 20px #58e6ff17;
-}
-
-.call{
- font-size:18px;
- color:#5ce7c1;
-}
-
-.copy-btn{
- width:100%;
- margin-top:11px;
- border:1px solid #ffffff16;
- background:#ffffff08;
- color:#aebde0;
- padding:10px;
- border-radius:10px;
- font:500 12px 'Hind Siliguri',sans-serif;
- cursor:pointer;
- transition:.2s;
-}
-
-.copy-btn:hover{
- background:#ffffff14;
- color:white;
- border-color:#7c8cff77;
-}
-
-.empty{
- grid-column:1/-1;
- text-align:center;
- color:#aab7d5;
- padding:45px;
-}
-
-.footer{
- text-align:center;
- color:#68799e;
- font-size:11px;
- margin-top:34px;
- letter-spacing:1px;
-}
-
-@media(max-width:560px){
- .wrap{padding-top:32px}
- .toolbar{margin-bottom:20px}
+@media(max-width:950px){
  .grid{
-  grid-template-columns:1fr 1fr;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+ }
+}
+
+@media(max-width:650px){
+ .wrap{
+  padding-top:35px;
+ }
+
+ .nav{
+  padding:12px 16px;
+ }
+
+ .brand-title{
+  font-size:18px;
+ }
+
+ .brand-icon{
+  width:42px;
+  height:42px;
+ }
+
+ .nav-right{
   gap:10px;
+  font-size:11px;
  }
+
+ .nav-right span:first-child{
+  display:none;
+ }
+
+ .grid{
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:11px;
+ }
+
  .card{
-  padding:13px;
-  border-radius:17px;
+  padding:15px 10px 12px;
+  border-radius:18px;
  }
- .avatar{
-  width:47px;
-  height:47px;
-  flex-basis:47px;
-  border-radius:14px;
+
+ .avatar-wrap{
+  width:85px;
+  height:85px;
+  margin-top:9px;
  }
- .name{
-  font-size:12px;
-  min-height:48px;
+
+ .member-name{
+  font-size:11px;
+  min-height:46px;
  }
- .phone{
-  font-size:13px;
-  padding:10px 8px;
+
+ .phone-number{
+  font-size:11px;
+  gap:5px;
  }
- .phone-label{font-size:9px}
- .copy-btn{
+
+ .action{
   font-size:10px;
-  padding:9px 4px;
+  min-height:34px;
+  gap:4px;
+ }
+
+ .action i{
+  font-size:12px;
+ }
+
+ .stats{
+  gap:8px;
+ }
+
+ .stat{
+  min-width:135px;
+  padding:10px;
+ }
+
+ .stat-icon{
+  width:34px;
+  height:34px;
+ }
+
+ .stat-info strong{
+  font-size:17px;
+ }
+
+ .footer-inner{
+  flex-direction:column;
+  text-align:center;
  }
 }
 
 @media(max-width:370px){
- .grid{grid-template-columns:1fr}
+ .grid{
+  grid-template-columns:1fr;
+ }
+ .card{
+  padding:20px;
+ }
+ .avatar-wrap{
+  width:105px;
+  height:105px;
+ }
+ .member-name{
+  font-size:14px;
+ }
+ .phone-number{
+  font-size:14px;
+ }
 }
 </style>
 </head>
 
 <body>
 
-<main class="wrap">
+<div class="orb one"></div>
+<div class="orb two"></div>
+<div class="stars"></div>
 
-<header class="hero">
+<!-- HEADER -->
 
- <div class="eyebrow">
-  <i class="pulse"></i>
-  CONTACT DIRECTORY
- </div>
+<header class="header">
+ <nav class="nav">
 
- <h1><span>Our Members</span></h1>
+  <div class="brand">
+   <div class="brand-icon">
+    <i class="fa-solid fa-users"></i>
+   </div>
 
- <p class="sub">
-  সবার যোগাযোগের তথ্য এক জায়গায়
- </p>
-
- <div class="stats">
-  <div class="stat">
-   <b id="total">28</b> Members
+   <div>
+    <div class="brand-title">Our Members</div>
+    <div class="brand-sub">CONTACT DIRECTORY</div>
+   </div>
   </div>
 
-  <div class="stat">
-   <b>24/7</b> Quick Contact
+  <div class="nav-right">
+   <span><i class="fa-solid fa-house"></i> Home</span>
+   <span class="active"><i class="fa-solid fa-users"></i> Members</span>
+   <span><i class="fa-solid fa-circle-info"></i> Directory</span>
   </div>
- </div>
 
+ </nav>
 </header>
 
-<div class="toolbar">
 
- <div class="search">
-  <span>⌕</span>
+<main class="wrap">
 
-  <input
-   id="search"
-   type="search"
-   placeholder="নাম অথবা ফোন নম্বর দিয়ে খুঁজুন..."
-   aria-label="Search contacts"
-  >
+ <!-- HERO -->
+
+ <section class="hero">
+
+  <div class="eyebrow">
+   <span class="pulse"></span>
+   CONTACT DIRECTORY
+  </div>
+
+  <h1>Our <span>Members</span></h1>
+
+  <p class="subtitle">
+   সবার যোগাযোগের তথ্য এক জায়গায়
+  </p>
+
+  <!-- STATS -->
+
+  <div class="stats">
+
+   <div class="stat">
+    <div class="stat-icon">
+     <i class="fa-solid fa-users"></i>
+    </div>
+    <div class="stat-info">
+     <strong id="total">28</strong>
+     <small>Total Members</small>
+    </div>
+   </div>
+
+   <div class="stat">
+    <div class="stat-icon">
+     <i class="fa-solid fa-bolt"></i>
+    </div>
+    <div class="stat-info">
+     <strong>24/7</strong>
+     <small>Quick Contact</small>
+    </div>
+   </div>
+
+   <div class="stat">
+    <div class="stat-icon">
+     <i class="fa-solid fa-handshake"></i>
+    </div>
+    <div class="stat-info">
+     <strong>Always</strong>
+     <small>Together</small>
+    </div>
+   </div>
+
+  </div>
+
+ </section>
+
+
+ <!-- SEARCH -->
+
+ <div class="search-area">
+
+  <div class="search-box">
+
+   <i class="fa-solid fa-magnifying-glass"></i>
+
+   <input
+    id="search"
+    type="search"
+    placeholder="নাম অথবা ফোন নম্বর দিয়ে খুঁজুন..."
+    autocomplete="off"
+   >
+
+   <button class="search-btn" type="button">
+    <i class="fa-solid fa-search"></i>
+    Search
+   </button>
+
+  </div>
+
  </div>
 
-</div>
 
-<section
- class="grid"
- id="grid"
- aria-label="Member contacts"
-></section>
+ <!-- MEMBERS -->
 
-<footer class="footer">
- ✦ &nbsp; CONNECT • RESPECT • TOGETHER &nbsp; ✦
-</footer>
+ <div class="section-heading">
+
+  <h2>
+   <i class="fa-solid fa-address-book"></i>
+   Member Directory
+  </h2>
+
+  <div class="result-count" id="resultCount">
+   Showing 8 members
+  </div>
+
+ </div>
+
+
+ <section class="grid" id="grid"></section>
+
+ <div class="pagination" id="pagination"></div>
 
 </main>
+
+
+<!-- FOOTER -->
+
+<footer class="footer">
+
+ <div class="footer-inner">
+
+  <div class="footer-icons">
+   <i class="fa-brands fa-facebook"></i>
+   <i class="fa-brands fa-whatsapp"></i>
+   <i class="fa-brands fa-youtube"></i>
+  </div>
+
+  <div class="footer-text">
+   ✦ CONNECT • RESPECT • TOGETHER ✦
+  </div>
+
+  <div>
+   <i class="fa-solid fa-heart footer-love"></i>
+   Our Members
+  </div>
+
+ </div>
+
+</footer>
+
 
 <script>
 
 /* =========================================
-   MEMBER INFORMATION & GITHUB PHOTO LINKS
+   MEMBER DATABASE
 
    Format:
-   ["NAME", "PHONE", "GITHUB PHOTO DIRECT LINK"]
+   [NAME, PHONE, PHOTO, FACEBOOK LINK]
 
-   ছবি না থাকলে তৃতীয় জায়গাটি খালি রাখবে।
+   WhatsApp link automatically generated.
+
+   Facebook না থাকলে "" রাখবে।
 ========================================= */
 
 const members = [
 
-["MD NADIM","01781587138","nadim.jpg"],
-["SAKIBUL HASAN ADIL","01720984173","adil.jpg"],
-["MD JIHADUL ISLAM","01780934251","jihad.jpg"],
-["MOHAMMAD MIZANUR RAHMAN","01726005059","mizan.jpg"],
-["MD FAHKRUL ISLAM","01819477690","fokhrul.jpg"],
-["MD FOYSAL HOSSAN","01869207660","foysal.jpg"],
-["MD KHANDOKER MOBASSER","01766727040","mubassir.jpg"],
-["ASHIK MAHMUD BIN AZAD","01815458028","asik.jpg"],
-["MD SHEYAB","01781241204","sihab.jpg"],
-["NAIMUL HASAN MAHFUJ","01715273048","mahfuj.jpg"],
-["ABDULLAH RIFAT","01718063166","abdullahh.jpg"],
-["MD NAZIMUDDIN JAKIR","01818233515","jakir.jpg"],
-["IBNE SHAIK MAHADI","01714911311","mahdi.jpg"],
-["MEZBAUL HASAN MOKTO","01866939730","mokto.jpg"],
-["MD MAHFUZUL AMIN MARJAN","01715777370","marjan.jpg"],
-["MUHAMMAD JHID HASAN MARUF","01711000141","jhid.jpg"],
-["RAIN MAHBUB","01770555362","rain.jpg"],
-["KHALED MD SAIFULLAH","01718041136","khaled.jpg"],
-["MEER MONTASIR MOHAMMAD MOHI UDDIN","01814372935","montasir.jpg"],
-["ABDULLAH MD ABU MAHID","01756370015","mahid.jpg"],
-["MD ALAMGEER HOSSAIN","01820712848","alamgeer.jpg"],
-["NURAJ ISLAM","01723590751","nuraj.jpg"],
-["MD. FUAD HASAN","01717171917","fuad.jpg"],
-["MD MAHIR SAHAREAR ABIR","01714667427","abir.jpg"],
-["MD SAZZAD HOSSAIN RAIHAN SARKER","01612948228","sazzad.jpg"],
-["MD TAQI TAHMID KHANDAKER","01683260750","taki.jpg"],
-["MD ATIQUR RAHMAN","01718850275",""],
-["MD. IBRAHIM MOLLA","01715658595",""]
+["MD NADIM","01781587138","nadim.jpg",""],
+["SAKIBUL HASAN ADIL","01720984173","adil.jpg",""],
+["MD JIHADUL ISLAM","01780934251","jihad.jpg",""],
+["MOHAMMAD MIZANUR RAHMAN","01726005059","mizan.jpg",""],
+["MD FAHKRUL ISLAM","01819477690","fokhrul.jpg",""],
+["MD FOYSAL HOSSAN","01869207660","foysal.jpg",""],
+["MD KHANDOKER MOBASSER","01766727040","mubassir.jpg",""],
+["ASHIK MAHMUD BIN AZAD","01815458028","asik.jpg",""],
+["MD SHEYAB","01781241204","sihab.jpg",""],
+["NAIMUL HASAN MAHFUJ","01715273048","mahfuj.jpg",""],
+["ABDULLAH RIFAT","01718063166","abdullahh.jpg",""],
+["MD NAZIMUDDIN JAKIR","01818233515","jakir.jpg",""],
+["IBNE SHAIK MAHADI","01714911311","mahdi.jpg",""],
+["MEZBAUL HASAN MOKTO","01866939730","mokto.jpg",""],
+["MD MAHFUZUL AMIN MARJAN","01715777370","marjan.jpg",""],
+["MUHAMMAD JHID HASAN MARUF","01711000141","jhid.jpg",""],
+["RAIN MAHBUB","01770555362","rain.jpg",""],
+["KHALED MD SAIFULLAH","01718041136","khaled.jpg",""],
+["MEER MONTASIR MOHAMMAD MOHI UDDIN","01814372935","montasir.jpg",""],
+["ABDULLAH MD ABU MAHID","01756370015","mahid.jpg",""],
+["MD ALAMGEER HOSSAIN","01820712848","alamgeer.jpg",""],
+["NURAJ ISLAM","01723590751","nuraj.jpg",""],
+["MD. FUAD HASAN","01717171917","fuad.jpg",""],
+["MD MAHIR SAHAREAR ABIR","01714667427","abir.jpg",""],
+["MD SAZZAD HOSSAIN RAIHAN SARKER","01612948228","sazzad.jpg",""],
+["MD TAQI TAHMID KHANDAKER","01683260750","taki.jpg",""],
+["MD ATIQUR RAHMAN","01718850275","",""],
+["MD. IBRAHIM MOLLA","01715658595","",""]
 
 ];
 
 
 /* =========================================
-   DISPLAY MEMBERS
+   SETTINGS
 ========================================= */
 
+const PER_PAGE = 8;
+
+let currentPage = 1;
+let filteredMembers = [...members];
+
 const grid = document.getElementById("grid");
+const pagination = document.getElementById("pagination");
+const search = document.getElementById("search");
+
+
+/* =========================================
+   INITIALS
+========================================= */
 
 function initials(name){
+
  return name
   .split(/\s+/)
   .slice(0,2)
   .map(x=>x[0])
   .join("");
+
 }
 
 
-function render(list){
+/* =========================================
+   WHATSAPP LINK
+========================================= */
 
- grid.innerHTML = "";
+function whatsappLink(phone){
 
- if(!list.length){
+ let number = phone.replace(/\D/g,"");
 
-  grid.innerHTML =
-   '<div class="empty">কোনো সদস্য পাওয়া যায়নি।</div>';
+ // Bangladesh number conversion
 
-  return;
+ if(number.startsWith("0")){
+  number = "88"+number;
  }
 
- list.forEach(([name,phone,photo])=>{
+ return "https://wa.me/"+number;
 
-  const index = members.findIndex(
-   m=>m[0]===name
-  );
-
-  const card = document.createElement("article");
-  card.className = "card";
-
-  card.style.animationDelay =
-   (index%8)*0.045+"s";
+}
 
 
-  /* AVATAR */
+/* =========================================
+   CREATE MEMBER CARD
+========================================= */
 
-  const avatar = document.createElement("div");
-  avatar.className = "avatar";
+function createCard(member,index){
 
-  if(photo && photo.trim() !== ""){
+ const [name,phone,photo,facebook] = member;
 
-   const img = document.createElement("img");
+ const card = document.createElement("article");
 
-   img.src = photo.trim();
-   img.alt = name + " photo";
-   img.loading = "lazy";
+ card.className = "card";
 
-   img.onerror = function(){
+ card.style.animationDelay = (index%8)*0.05+"s";
 
-    avatar.innerHTML = "";
 
-    const fallback = document.createElement("span");
-    fallback.textContent = initials(name);
+ // MEMBER NUMBER
 
-    avatar.appendChild(fallback);
-   };
+ const number = document.createElement("div");
 
-   avatar.appendChild(img);
+ number.className = "card-number";
 
-  }else{
+ number.textContent =
+  String(members.indexOf(member)+1).padStart(2,"0");
+
+
+ // ONLINE LABEL
+
+ const online = document.createElement("div");
+
+ online.className = "online";
+
+ online.textContent = "Member";
+
+
+ // AVATAR
+
+ const avatarWrap = document.createElement("div");
+
+ avatarWrap.className = "avatar-wrap";
+
+ const avatar = document.createElement("div");
+
+ avatar.className = "avatar";
+
+
+ if(photo && photo.trim()){
+
+  const img = document.createElement("img");
+
+  img.src = photo.trim();
+
+  img.alt = name;
+
+  img.loading = "lazy";
+
+  img.onerror = function(){
+
+   avatar.innerHTML = "";
 
    const fallback = document.createElement("span");
 
    fallback.textContent = initials(name);
 
    avatar.appendChild(fallback);
+
+  };
+
+  avatar.appendChild(img);
+
+ }else{
+
+  const fallback = document.createElement("span");
+
+  fallback.textContent = initials(name);
+
+  avatar.appendChild(fallback);
+
+ }
+
+ avatarWrap.appendChild(avatar);
+
+
+ // NAME
+
+ const title = document.createElement("div");
+
+ title.className = "member-name";
+
+ title.textContent = name;
+
+
+ // PHONE
+
+ const phoneBox = document.createElement("div");
+
+ phoneBox.className = "phone-number";
+
+ phoneBox.innerHTML =
+  '<i class="fa-solid fa-phone"></i>';
+
+ const phoneText = document.createElement("span");
+
+ phoneText.textContent = phone;
+
+ phoneBox.appendChild(phoneText);
+
+
+ // SOCIAL BUTTON AREA
+
+ const socials = document.createElement("div");
+
+ socials.className = "socials";
+
+
+ // WHATSAPP
+
+ const wa = document.createElement("a");
+
+ wa.className = "action whatsapp";
+
+ wa.href = whatsappLink(phone);
+
+ wa.target = "_blank";
+
+ wa.rel = "noopener noreferrer";
+
+ wa.innerHTML =
+  '<i class="fa-brands fa-whatsapp"></i> WhatsApp';
+
+ socials.appendChild(wa);
+
+
+ // FACEBOOK
+
+ if(facebook && facebook.trim()){
+
+  const fb = document.createElement("a");
+
+  fb.className = "action facebook";
+
+  fb.href = facebook.trim();
+
+  fb.target = "_blank";
+
+  fb.rel = "noopener noreferrer";
+
+  fb.innerHTML =
+   '<i class="fa-brands fa-facebook-f"></i> Facebook';
+
+  socials.appendChild(fb);
+
+ }
+
+
+ // CALL
+
+ const call = document.createElement("a");
+
+ call.className = "action call-btn";
+
+ call.href = "tel:"+phone;
+
+ call.innerHTML =
+  '<i class="fa-solid fa-phone"></i> Call';
+
+ socials.appendChild(call);
+
+
+ // COPY
+
+ const copy = document.createElement("button");
+
+ copy.type = "button";
+
+ copy.className = "action copy-btn";
+
+ copy.innerHTML =
+  '<i class="fa-regular fa-copy"></i> Copy';
+
+ copy.addEventListener("click",async()=>{
+
+  try{
+
+   await navigator.clipboard.writeText(phone);
+
+   copy.innerHTML =
+    '<i class="fa-solid fa-check"></i> Copied!';
+
+  }catch(error){
+
+   const temp = document.createElement("textarea");
+
+   temp.value = phone;
+
+   document.body.appendChild(temp);
+
+   temp.select();
+
+   document.execCommand("copy");
+
+   temp.remove();
+
+   copy.innerHTML =
+    '<i class="fa-solid fa-check"></i> Copied!';
+
   }
 
+  setTimeout(()=>{
 
-  /* MEMBER NAME */
+   copy.innerHTML =
+    '<i class="fa-regular fa-copy"></i> Copy';
 
-  const top = document.createElement("div");
-  top.className = "top";
-
-  const meta = document.createElement("div");
-  meta.className = "meta";
-
-  const num = document.createElement("div");
-  num.className = "num";
-
-  num.textContent =
-   String(index+1).padStart(2,"0");
-
-  const title = document.createElement("div");
-  title.className = "name";
-
-  title.textContent = name;
-
-  meta.append(num,title);
-
-  top.append(avatar,meta);
-
-
-  /* DIVIDER */
-
-  const rule = document.createElement("div");
-  rule.className = "rule";
-
-
-  /* PHONE LABEL */
-
-  const label = document.createElement("div");
-  label.className = "phone-label";
-
-  label.textContent = "PHONE NUMBER";
-
-
-  /* CALL LINK */
-
-  const link = document.createElement("a");
-
-  link.className = "phone";
-
-  link.href = "tel:"+phone;
-
-  const number = document.createElement("span");
-  number.textContent = phone;
-
-  const call = document.createElement("span");
-
-  call.className = "call";
-  call.textContent = "↗";
-
-  link.append(number,call);
-
-
-  /* COPY BUTTON */
-
-  const copy = document.createElement("button");
-
-  copy.className = "copy-btn";
-  copy.type = "button";
-  copy.textContent = "নম্বর কপি";
-
-  copy.addEventListener("click",async()=>{
-
-   try{
-
-    await navigator.clipboard.writeText(phone);
-
-    copy.textContent = "কপি হয়েছে ✓";
-
-    setTimeout(()=>{
-     copy.textContent = "নম্বর কপি";
-    },1400);
-
-   }catch(e){
-
-    copy.textContent = phone;
-
-   }
-
-  });
-
-
-  /* FINAL CARD */
-
-  card.append(
-   top,
-   rule,
-   label,
-   link,
-   copy
-  );
-
-  grid.appendChild(card);
+  },1500);
 
  });
+
+ socials.appendChild(copy);
+
+
+ // FINAL CARD
+
+ card.append(
+  number,
+  online,
+  avatarWrap,
+  title,
+  phoneBox,
+  socials
+ );
+
+ return card;
+
+}
+
+
+/* =========================================
+   RENDER MEMBERS
+========================================= */
+
+function render(){
+
+ grid.innerHTML = "";
+
+ const totalPages =
+  Math.ceil(filteredMembers.length/PER_PAGE);
+
+ const start =
+  (currentPage-1)*PER_PAGE;
+
+ const pageMembers =
+  filteredMembers.slice(start,start+PER_PAGE);
+
+
+ // EMPTY RESULT
+
+ if(pageMembers.length===0){
+
+  grid.innerHTML = `
+   <div class="empty">
+    <i class="fa-solid fa-user-slash"></i>
+    <p>কোনো সদস্য পাওয়া যায়নি।</p>
+   </div>
+  `;
+
+  pagination.innerHTML = "";
+
+  document.getElementById("resultCount").textContent =
+   "No members found";
+
+  return;
+
+ }
+
+
+ // DISPLAY CARDS
+
+ pageMembers.forEach((member,index)=>{
+
+  grid.appendChild(
+   createCard(member,index)
+  );
+
+ });
+
+
+ // RESULT COUNT
+
+ document.getElementById("resultCount").textContent =
+  "Showing "+pageMembers.length+
+  " of "+filteredMembers.length+" members";
+
+
+ // PAGINATION
+
+ renderPagination(totalPages);
+
+}
+
+
+/* =========================================
+   PAGINATION SYSTEM
+========================================= */
+
+function renderPagination(totalPages){
+
+ pagination.innerHTML = "";
+
+ if(totalPages<=1) return;
+
+
+ // PREVIOUS
+
+ const prev = document.createElement("button");
+
+ prev.className = "page-btn";
+
+ prev.innerHTML =
+  '<i class="fa-solid fa-chevron-left"></i>';
+
+ prev.disabled = currentPage===1;
+
+ prev.onclick = ()=>{
+
+  currentPage--;
+
+  render();
+
+  window.scrollTo({
+   top:document.getElementById("grid").offsetTop-100,
+   behavior:"smooth"
+  });
+
+ };
+
+ pagination.appendChild(prev);
+
+
+ // PAGE NUMBERS
+
+ for(let i=1;i<=totalPages;i++){
+
+  const btn = document.createElement("button");
+
+  btn.className =
+   "page-btn"+(i===currentPage?" active":"");
+
+  btn.textContent = i;
+
+  btn.onclick = ()=>{
+
+   currentPage=i;
+
+   render();
+
+  };
+
+  pagination.appendChild(btn);
+
+ }
+
+
+ // NEXT
+
+ const next = document.createElement("button");
+
+ next.className = "page-btn";
+
+ next.innerHTML =
+  '<i class="fa-solid fa-chevron-right"></i>';
+
+ next.disabled = currentPage===totalPages;
+
+ next.onclick = ()=>{
+
+  currentPage++;
+
+  render();
+
+  window.scrollTo({
+   top:document.getElementById("grid").offsetTop-100,
+   behavior:"smooth"
+  });
+
+ };
+
+ pagination.appendChild(next);
 
 }
 
@@ -695,36 +1469,49 @@ function render(list){
    SEARCH SYSTEM
 ========================================= */
 
-document.getElementById("search")
-.addEventListener("input",e=>{
+search.addEventListener("input",()=>{
 
- const q = e.target.value
-  .trim()
-  .toLowerCase();
+ const q = search.value.trim().toLowerCase();
 
- const filtered = members.filter(([name,phone])=>{
+ filteredMembers = members.filter(member=>{
 
-  return (
-   name.toLowerCase().includes(q) ||
-   phone.includes(q)
-  );
+  const name = member[0].toLowerCase();
+
+  const phone = member[1];
+
+  return name.includes(q)||phone.includes(q);
 
  });
 
- render(filtered);
+ currentPage=1;
+
+ render();
 
 });
 
 
-/* TOTAL MEMBERS */
+/* SEARCH BUTTON */
+
+document.querySelector(".search-btn").onclick=()=>{
+
+ search.dispatchEvent(new Event("input"));
+
+};
+
+
+/* =========================================
+   TOTAL MEMBERS
+========================================= */
 
 document.getElementById("total").textContent =
  members.length;
 
 
-/* INITIAL LOAD */
+/* =========================================
+   INITIAL LOAD
+========================================= */
 
-render(members);
+render();
 
 </script>
 
