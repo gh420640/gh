@@ -1,0 +1,648 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Galaxy Hub</title>
+
+<style>
+
+/* =========================
+   GLOBAL
+========================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --text: #f5f3ff;
+    --muted: #aaa8c5;
+    --purple: #a855f7;
+    --blue: #648cff;
+    --border: rgba(168, 85, 247, .35);
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    min-height: 100vh;
+    font-family: "Segoe UI", Arial, sans-serif;
+    color: var(--text);
+    overflow-x: hidden;
+
+    background:
+        radial-gradient(ellipse at 50% 0%, #292052 0%, transparent 55%),
+        radial-gradient(ellipse at 10% 80%, #101b42 0%, transparent 45%),
+        linear-gradient(145deg, #080713, #101024 55%, #080713);
+
+    background-attachment: fixed;
+}
+
+
+/* =========================
+   ANIMATED STARS
+========================= */
+
+.stars {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: -1;
+}
+
+.stars span {
+    position: absolute;
+    width: 3px;
+    height: 3px;
+    border-radius: 50%;
+    background: #fff;
+
+    box-shadow:
+        0 0 6px #fff,
+        0 0 14px #a855f7;
+
+    animation: twinkle 3s ease-in-out infinite alternate;
+}
+
+@keyframes twinkle {
+    from {
+        opacity: .15;
+        transform: scale(.7);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1.5);
+    }
+}
+
+
+/* =========================
+   BACKGROUND GLOW
+========================= */
+
+.glow {
+    position: fixed;
+    width: 350px;
+    height: 350px;
+    border-radius: 50%;
+    filter: blur(110px);
+    opacity: .2;
+    pointer-events: none;
+    z-index: -1;
+
+    animation: floatGlow 10s ease-in-out infinite alternate;
+}
+
+.glow.one {
+    background: #9333ea;
+    top: 10%;
+    left: -150px;
+}
+
+.glow.two {
+    background: #2563eb;
+    bottom: 0;
+    right: -150px;
+    animation-delay: -5s;
+}
+
+@keyframes floatGlow {
+    from {
+        transform: translate(0, 0);
+    }
+
+    to {
+        transform: translate(100px, -80px);
+    }
+}
+
+
+/* =========================
+   HEADER
+========================= */
+
+header {
+    text-align: center;
+    padding: 75px 15px 45px;
+}
+
+.logo {
+    width: 75px;
+    height: 75px;
+    margin: auto;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 37px;
+    border-radius: 24px;
+
+    background: linear-gradient(135deg, #9333ea, #2563eb);
+
+    box-shadow:
+        0 0 25px rgba(147, 51, 234, .5),
+        0 0 60px rgba(37, 99, 235, .25);
+
+    animation: logoFloat 4s ease-in-out infinite;
+}
+
+@keyframes logoFloat {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-8px);
+    }
+}
+
+header h1 {
+    margin-top: 25px;
+
+    font-size: clamp(35px, 7vw, 65px);
+    font-weight: 800;
+    letter-spacing: 5px;
+
+    background: linear-gradient(
+        90deg,
+        #c084fc,
+        #ffffff,
+        #60a5fa
+    );
+
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+
+    filter: drop-shadow(0 0 15px rgba(168, 85, 247, .4));
+}
+
+header p {
+    margin-top: 12px;
+    color: var(--muted);
+    font-size: 13px;
+    letter-spacing: 3px;
+}
+
+
+/* =========================
+   SECTION TITLE
+========================= */
+
+.section-title {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.section-title h2 {
+    font-size: 20px;
+    letter-spacing: 3px;
+    color: #d8b4fe;
+}
+
+.section-title p {
+    color: var(--muted);
+    margin-top: 8px;
+    font-size: 12px;
+}
+
+
+/* =========================
+   MAIN CONTAINER
+========================= */
+
+.container {
+    width: min(1050px, 92%);
+    margin: auto;
+    padding: 30px;
+
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 25px;
+
+    border-radius: 32px;
+
+    background: rgba(255, 255, 255, .035);
+
+    border: 1px solid rgba(168, 85, 247, .2);
+
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+
+    box-shadow:
+        0 20px 70px rgba(0, 0, 0, .3),
+        inset 0 0 30px rgba(168, 85, 247, .035);
+}
+
+
+/* =========================
+   CARD
+========================= */
+
+.card {
+    position: relative;
+    min-height: 220px;
+    padding: 30px 20px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    text-decoration: none;
+    text-align: center;
+    color: var(--text);
+
+    overflow: hidden;
+
+    border-radius: 25px;
+
+    border: 1px solid rgba(168, 85, 247, .4);
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(147, 51, 234, .16),
+            rgba(37, 99, 235, .08)
+        );
+
+    backdrop-filter: blur(15px);
+
+    box-shadow:
+        0 10px 35px rgba(0, 0, 0, .2),
+        inset 0 0 25px rgba(168, 85, 247, .04);
+
+    transition:
+        transform .35s ease,
+        border-color .35s ease,
+        box-shadow .35s ease;
+}
+
+
+/* LIGHT EFFECT */
+
+.card::before {
+    content: "";
+    position: absolute;
+
+    width: 180%;
+    height: 100%;
+
+    top: -100%;
+    left: -100%;
+
+    background: linear-gradient(
+        120deg,
+        transparent,
+        rgba(255, 255, 255, .09),
+        transparent
+    );
+
+    transform: rotate(25deg);
+    transition: .7s;
+}
+
+.card:hover::before {
+    top: 100%;
+    left: 100%;
+}
+
+
+/* HOVER */
+
+.card:hover {
+    transform: translateY(-9px) scale(1.015);
+
+    border-color: #c084fc;
+
+    box-shadow:
+        0 0 20px rgba(168, 85, 247, .3),
+        0 15px 45px rgba(37, 99, 235, .12),
+        inset 0 0 25px rgba(168, 85, 247, .08);
+}
+
+.card:active {
+    transform: scale(.97);
+}
+
+.card:focus-visible {
+    outline: 2px solid white;
+    outline-offset: 4px;
+}
+
+
+/* =========================
+   CARD ICON
+========================= */
+
+.icon {
+    position: relative;
+    z-index: 1;
+
+    width: 78px;
+    height: 78px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 38px;
+
+    border-radius: 23px;
+
+    background: linear-gradient(
+        135deg,
+        rgba(168, 85, 247, .2),
+        rgba(37, 99, 235, .2)
+    );
+
+    border: 1px solid rgba(192, 132, 252, .5);
+
+    box-shadow:
+        0 0 25px rgba(168, 85, 247, .2);
+}
+
+
+/* =========================
+   CARD TEXT
+========================= */
+
+.card h2 {
+    position: relative;
+    z-index: 1;
+
+    margin-top: 20px;
+
+    font-size: clamp(21px, 3vw, 28px);
+    letter-spacing: 2px;
+
+    color: #fff;
+
+    text-shadow:
+        0 0 15px rgba(192, 132, 252, .5);
+}
+
+.card p {
+    position: relative;
+    z-index: 1;
+
+    margin-top: 9px;
+
+    color: var(--muted);
+    font-size: 12px;
+    letter-spacing: 1px;
+}
+
+
+/* =========================
+   HIDDEN BOXES
+========================= */
+
+/* 
+   Hidden boxes are ready in the code.
+   To show a box, remove display:none.
+*/
+
+.hidden-box {
+    display: none;
+}
+
+
+/* =========================
+   FOOTER
+========================= */
+
+footer {
+    text-align: center;
+    padding: 45px 15px 30px;
+
+    color: #77748f;
+    font-size: 12px;
+    letter-spacing: 1px;
+}
+
+footer span {
+    color: #c084fc;
+}
+
+
+/* =========================
+   MOBILE
+========================= */
+
+@media (max-width: 600px) {
+
+    header {
+        padding-top: 55px;
+    }
+
+    header h1 {
+        letter-spacing: 3px;
+    }
+
+    .container {
+        width: 94%;
+        padding: 15px;
+        gap: 13px;
+        border-radius: 23px;
+    }
+
+    .card {
+        min-height: 165px;
+        padding: 18px 8px;
+        border-radius: 19px;
+    }
+
+    .icon {
+        width: 55px;
+        height: 55px;
+        font-size: 27px;
+        border-radius: 17px;
+    }
+
+    .card h2 {
+        font-size: 16px;
+        margin-top: 13px;
+        letter-spacing: 1px;
+    }
+
+    .card p {
+        font-size: 10px;
+    }
+}
+
+@media (max-width: 360px) {
+
+    .container {
+        gap: 9px;
+        padding: 10px;
+    }
+
+    .card {
+        min-height: 145px;
+        padding: 12px 5px;
+    }
+
+    .icon {
+        width: 45px;
+        height: 45px;
+        font-size: 22px;
+    }
+
+    .card h2 {
+        font-size: 14px;
+    }
+}
+
+
+/* REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- BACKGROUND -->
+
+<div class="stars" id="stars"></div>
+
+<div class="glow one"></div>
+<div class="glow two"></div>
+
+
+<!-- HEADER -->
+
+<header>
+
+    <div class="logo">🌌</div>
+
+    <h1>GALAXY HUB</h1>
+
+    <p>EXPLORE YOUR UNIVERSE</p>
+
+</header>
+
+
+<!-- SECTION -->
+
+<div class="section-title">
+
+    <h2>✦ EXPLORE ✦</h2>
+
+    <p>Choose your destination</p>
+
+</div>
+
+
+<!-- MAIN BOXES -->
+
+<main class="container">
+
+
+    <!-- BOX 1 : GALAXY -->
+
+    <a href="https://script.google.com/macros/s/AKfycbz192zw_5Tei5CI0dyTSrJ8kAf1bnfLo7V9YkdyKP4Uv9DN-MPGkKEuyQMmyw028tPDZg/exec" class="card">
+
+        <div class="icon">🌌</div>
+
+        <h2>Galaxy</h2>
+
+        <p>Explore The Galaxy</p>
+
+    </a>
+
+
+    <!-- BOX 2 : HIDDEN -->
+
+    <a href="Hidden02/Hidden02.html" class="card hidden-box">
+
+        <div class="icon">✨</div>
+
+        <h2>Hidden Box 02</h2>
+
+        <p>Coming Soon</p>
+
+    </a>
+
+
+    <!-- BOX 3 : HIDDEN -->
+
+    <a href="Hidden03/Hidden03.html" class="card hidden-box">
+
+        <div class="icon">🚀</div>
+
+        <h2>Hidden Box 03</h2>
+
+        <p>Coming Soon</p>
+
+    </a>
+
+
+</main>
+
+
+<!-- FOOTER -->
+
+<footer>
+
+    © 2026 <span>GALAXY HUB</span> • All Rights Reserved
+
+</footer>
+
+
+<!-- STAR ANIMATION SCRIPT -->
+
+<script>
+
+const stars = document.getElementById("stars");
+
+const totalStars = window.innerWidth < 600 ? 55 : 110;
+
+for (let i = 0; i < totalStars; i++) {
+
+    const star = document.createElement("span");
+
+    star.style.left = Math.random() * 100 + "%";
+
+    star.style.top = Math.random() * 100 + "%";
+
+    const size = 1 + Math.random() * 2.5;
+
+    star.style.width = size + "px";
+    star.style.height = size + "px";
+
+    star.style.animationDuration =
+        (2 + Math.random() * 4) + "s";
+
+    star.style.animationDelay =
+        (-Math.random() * 4) + "s";
+
+    stars.appendChild(star);
+
+}
+
+</script>
+
+</body>
+</html>
