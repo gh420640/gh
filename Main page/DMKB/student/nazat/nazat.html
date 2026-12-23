@@ -15,13 +15,10 @@
 <style>
 :root{
  --bg:#070b19;
- --panel:#101a35;
  --cyan:#52eaff;
  --purple:#a56bff;
  --muted:#91a1c5;
  --line:rgba(120,160,255,.19);
- --green:#20d98b;
- --blue:#1877f2;
 }
 
 *{
@@ -44,7 +41,7 @@ body{
  overflow-x:hidden;
 }
 
-/* BACKGROUND EFFECT */
+/* BACKGROUND */
 
 .orb{
  position:fixed;
@@ -93,7 +90,6 @@ body{
 /* HEADER */
 
 .header{
- position:relative;
  width:100%;
  border-bottom:1px solid var(--line);
  background:#080e20d9;
@@ -171,7 +167,6 @@ body{
 
 .hero{
  text-align:center;
- position:relative;
  animation:rise .8s both;
 }
 
@@ -343,7 +338,7 @@ h1 span{
  box-shadow:0 5px 18px #5945ff44;
 }
 
-/* SECTION TITLE */
+/* SECTION */
 
 .section-heading{
  display:flex;
@@ -368,7 +363,7 @@ h1 span{
  color:#a1b0d2;
 }
 
-/* MEMBER GRID */
+/* GRID */
 
 .grid{
  display:grid;
@@ -385,8 +380,7 @@ h1 span{
  padding:19px 16px 16px;
  border-radius:23px;
  border:1px solid #617cff55;
- background:
- linear-gradient(145deg,#15284beF,#0b1530f5);
+ background:linear-gradient(145deg,#15284bef,#0b1530f5);
  box-shadow:0 12px 35px #0004;
  text-align:center;
  animation:rise .6s both;
@@ -523,7 +517,7 @@ h1 span{
  color:#65dfff;
 }
 
-/* SOCIAL BUTTONS */
+/* BUTTONS */
 
 .socials{
  display:grid;
@@ -581,42 +575,6 @@ h1 span{
  font-size:14px;
 }
 
-/* PAGINATION */
-
-.pagination{
- display:flex;
- justify-content:center;
- align-items:center;
- gap:8px;
- margin-top:32px;
-}
-
-.page-btn{
- min-width:39px;
- height:39px;
- padding:0 12px;
- border-radius:12px;
- border:1px solid #40568c88;
- background:#101a35;
- color:#bdcafa;
- cursor:pointer;
- font:600 13px 'Outfit',sans-serif;
- transition:.25s;
-}
-
-.page-btn:hover,
-.page-btn.active{
- color:white;
- border-color:#8a55ff;
- background:linear-gradient(135deg,#7132e8,#304dff);
- box-shadow:0 0 16px #794bff55;
-}
-
-.page-btn:disabled{
- opacity:.35;
- cursor:not-allowed;
-}
-
 /* EMPTY */
 
 .empty{
@@ -643,7 +601,6 @@ h1 span{
 /* FOOTER */
 
 .footer{
- position:relative;
  border-top:1px solid var(--line);
  margin-top:55px;
  background:#080d20a6;
@@ -678,6 +635,7 @@ h1 span{
 
 .footer-icons i{
  transition:.2s;
+ cursor:pointer;
 }
 
 .footer-icons i:hover{
@@ -801,20 +759,25 @@ h1 span{
  .grid{
   grid-template-columns:1fr;
  }
+
  .card{
   padding:20px;
  }
+
  .avatar-wrap{
   width:105px;
   height:105px;
  }
+
  .member-name{
   font-size:14px;
  }
+
  .phone-number{
   font-size:14px;
  }
 }
+
 </style>
 </head>
 
@@ -827,9 +790,11 @@ h1 span{
 <!-- HEADER -->
 
 <header class="header">
+
  <nav class="nav">
 
   <div class="brand">
+
    <div class="brand-icon">
     <i class="fa-solid fa-users"></i>
    </div>
@@ -838,6 +803,7 @@ h1 span{
     <div class="brand-title">Our Members</div>
     <div class="brand-sub">CONTACT DIRECTORY</div>
    </div>
+
   </div>
 
   <div class="nav-right">
@@ -847,6 +813,7 @@ h1 span{
   </div>
 
  </nav>
+
 </header>
 
 
@@ -872,33 +839,42 @@ h1 span{
   <div class="stats">
 
    <div class="stat">
+
     <div class="stat-icon">
      <i class="fa-solid fa-users"></i>
     </div>
+
     <div class="stat-info">
      <strong id="total">28</strong>
      <small>Total Members</small>
     </div>
+
    </div>
 
    <div class="stat">
+
     <div class="stat-icon">
      <i class="fa-solid fa-bolt"></i>
     </div>
+
     <div class="stat-info">
      <strong>24/7</strong>
      <small>Quick Contact</small>
     </div>
+
    </div>
 
    <div class="stat">
+
     <div class="stat-icon">
      <i class="fa-solid fa-handshake"></i>
     </div>
+
     <div class="stat-info">
      <strong>Always</strong>
      <small>Together</small>
     </div>
+
    </div>
 
   </div>
@@ -931,7 +907,7 @@ h1 span{
  </div>
 
 
- <!-- MEMBERS -->
+ <!-- MEMBER DIRECTORY -->
 
  <div class="section-heading">
 
@@ -941,15 +917,13 @@ h1 span{
   </h2>
 
   <div class="result-count" id="resultCount">
-   Showing 8 members
+   28 Members
   </div>
 
  </div>
 
 
  <section class="grid" id="grid"></section>
-
- <div class="pagination" id="pagination"></div>
 
 </main>
 
@@ -996,48 +970,70 @@ h1 span{
 const members = [
 
 ["MD NADIM","01781587138","nadim.jpg",""],
+
 ["SAKIBUL HASAN ADIL","01720984173","adil.jpg",""],
+
 ["MD JIHADUL ISLAM","01780934251","jihad.jpg",""],
+
 ["MOHAMMAD MIZANUR RAHMAN","01726005059","mizan.jpg",""],
+
 ["MD FAHKRUL ISLAM","01819477690","fokhrul.jpg",""],
+
 ["MD FOYSAL HOSSAN","01869207660","foysal.jpg",""],
+
 ["MD KHANDOKER MOBASSER","01766727040","mubassir.jpg",""],
+
 ["ASHIK MAHMUD BIN AZAD","01815458028","asik.jpg",""],
+
 ["MD SHEYAB","01781241204","sihab.jpg",""],
+
 ["NAIMUL HASAN MAHFUJ","01715273048","mahfuj.jpg",""],
+
 ["ABDULLAH RIFAT","01718063166","abdullahh.jpg",""],
+
 ["MD NAZIMUDDIN JAKIR","01818233515","jakir.jpg",""],
+
 ["IBNE SHAIK MAHADI","01714911311","mahdi.jpg",""],
+
 ["MEZBAUL HASAN MOKTO","01866939730","mokto.jpg",""],
+
 ["MD MAHFUZUL AMIN MARJAN","01715777370","marjan.jpg",""],
+
 ["MUHAMMAD JHID HASAN MARUF","01711000141","jhid.jpg",""],
+
 ["RAIN MAHBUB","01770555362","rain.jpg",""],
+
 ["KHALED MD SAIFULLAH","01718041136","khaled.jpg",""],
+
 ["MEER MONTASIR MOHAMMAD MOHI UDDIN","01814372935","montasir.jpg",""],
+
 ["ABDULLAH MD ABU MAHID","01756370015","mahid.jpg",""],
+
 ["MD ALAMGEER HOSSAIN","01820712848","alamgeer.jpg",""],
+
 ["NURAJ ISLAM","01723590751","nuraj.jpg",""],
+
 ["MD. FUAD HASAN","01717171917","fuad.jpg",""],
+
 ["MD MAHIR SAHAREAR ABIR","01714667427","abir.jpg",""],
+
 ["MD SAZZAD HOSSAIN RAIHAN SARKER","01612948228","sazzad.jpg",""],
+
 ["MD TAQI TAHMID KHANDAKER","01683260750","taki.jpg",""],
+
 ["MD ATIQUR RAHMAN","01718850275","",""],
+
 ["MD. IBRAHIM MOLLA","01715658595","",""]
 
 ];
 
 
 /* =========================================
-   SETTINGS
+   ELEMENTS
 ========================================= */
 
-const PER_PAGE = 8;
-
-let currentPage = 1;
-let filteredMembers = [...members];
-
 const grid = document.getElementById("grid");
-const pagination = document.getElementById("pagination");
+
 const search = document.getElementById("search");
 
 
@@ -1064,8 +1060,6 @@ function whatsappLink(phone){
 
  let number = phone.replace(/\D/g,"");
 
- // Bangladesh number conversion
-
  if(number.startsWith("0")){
   number = "88"+number;
  }
@@ -1087,7 +1081,7 @@ function createCard(member,index){
 
  card.className = "card";
 
- card.style.animationDelay = (index%8)*0.05+"s";
+ card.style.animationDelay = (index%12)*0.035+"s";
 
 
  // MEMBER NUMBER
@@ -1097,10 +1091,10 @@ function createCard(member,index){
  number.className = "card-number";
 
  number.textContent =
-  String(members.indexOf(member)+1).padStart(2,"0");
+  String(index+1).padStart(2,"0");
 
 
- // ONLINE LABEL
+ // MEMBER STATUS
 
  const online = document.createElement("div");
 
@@ -1157,7 +1151,7 @@ function createCard(member,index){
  avatarWrap.appendChild(avatar);
 
 
- // NAME
+ // MEMBER NAME
 
  const title = document.createElement("div");
 
@@ -1172,17 +1166,18 @@ function createCard(member,index){
 
  phoneBox.className = "phone-number";
 
- phoneBox.innerHTML =
-  '<i class="fa-solid fa-phone"></i>';
+ const phoneIcon = document.createElement("i");
+
+ phoneIcon.className = "fa-solid fa-phone";
 
  const phoneText = document.createElement("span");
 
  phoneText.textContent = phone;
 
- phoneBox.appendChild(phoneText);
+ phoneBox.append(phoneIcon,phoneText);
 
 
- // SOCIAL BUTTON AREA
+ // SOCIAL BUTTONS
 
  const socials = document.createElement("div");
 
@@ -1260,9 +1255,6 @@ function createCard(member,index){
 
    await navigator.clipboard.writeText(phone);
 
-   copy.innerHTML =
-    '<i class="fa-solid fa-check"></i> Copied!';
-
   }catch(error){
 
    const temp = document.createElement("textarea");
@@ -1277,10 +1269,10 @@ function createCard(member,index){
 
    temp.remove();
 
-   copy.innerHTML =
-    '<i class="fa-solid fa-check"></i> Copied!';
-
   }
+
+  copy.innerHTML =
+   '<i class="fa-solid fa-check"></i> Copied!';
 
   setTimeout(()=>{
 
@@ -1311,26 +1303,14 @@ function createCard(member,index){
 
 
 /* =========================================
-   RENDER MEMBERS
+   RENDER ALL MEMBERS
 ========================================= */
 
-function render(){
+function render(list){
 
  grid.innerHTML = "";
 
- const totalPages =
-  Math.ceil(filteredMembers.length/PER_PAGE);
-
- const start =
-  (currentPage-1)*PER_PAGE;
-
- const pageMembers =
-  filteredMembers.slice(start,start+PER_PAGE);
-
-
- // EMPTY RESULT
-
- if(pageMembers.length===0){
+ if(list.length===0){
 
   grid.innerHTML = `
    <div class="empty">
@@ -1338,8 +1318,6 @@ function render(){
     <p>কোনো সদস্য পাওয়া যায়নি।</p>
    </div>
   `;
-
-  pagination.innerHTML = "";
 
   document.getElementById("resultCount").textContent =
    "No members found";
@@ -1349,118 +1327,19 @@ function render(){
  }
 
 
- // DISPLAY CARDS
+ // EVERY MEMBER IN ONE PAGE
 
- pageMembers.forEach((member,index)=>{
+ list.forEach((member,index)=>{
 
   grid.appendChild(
-   createCard(member,index)
+   createCard(member,members.indexOf(member))
   );
 
  });
 
 
- // RESULT COUNT
-
  document.getElementById("resultCount").textContent =
-  "Showing "+pageMembers.length+
-  " of "+filteredMembers.length+" members";
-
-
- // PAGINATION
-
- renderPagination(totalPages);
-
-}
-
-
-/* =========================================
-   PAGINATION SYSTEM
-========================================= */
-
-function renderPagination(totalPages){
-
- pagination.innerHTML = "";
-
- if(totalPages<=1) return;
-
-
- // PREVIOUS
-
- const prev = document.createElement("button");
-
- prev.className = "page-btn";
-
- prev.innerHTML =
-  '<i class="fa-solid fa-chevron-left"></i>';
-
- prev.disabled = currentPage===1;
-
- prev.onclick = ()=>{
-
-  currentPage--;
-
-  render();
-
-  window.scrollTo({
-   top:document.getElementById("grid").offsetTop-100,
-   behavior:"smooth"
-  });
-
- };
-
- pagination.appendChild(prev);
-
-
- // PAGE NUMBERS
-
- for(let i=1;i<=totalPages;i++){
-
-  const btn = document.createElement("button");
-
-  btn.className =
-   "page-btn"+(i===currentPage?" active":"");
-
-  btn.textContent = i;
-
-  btn.onclick = ()=>{
-
-   currentPage=i;
-
-   render();
-
-  };
-
-  pagination.appendChild(btn);
-
- }
-
-
- // NEXT
-
- const next = document.createElement("button");
-
- next.className = "page-btn";
-
- next.innerHTML =
-  '<i class="fa-solid fa-chevron-right"></i>';
-
- next.disabled = currentPage===totalPages;
-
- next.onclick = ()=>{
-
-  currentPage++;
-
-  render();
-
-  window.scrollTo({
-   top:document.getElementById("grid").offsetTop-100,
-   behavior:"smooth"
-  });
-
- };
-
- pagination.appendChild(next);
+  "Showing all "+list.length+" members";
 
 }
 
@@ -1469,11 +1348,11 @@ function renderPagination(totalPages){
    SEARCH SYSTEM
 ========================================= */
 
-search.addEventListener("input",()=>{
+function performSearch(){
 
  const q = search.value.trim().toLowerCase();
 
- filteredMembers = members.filter(member=>{
+ const filtered = members.filter(member=>{
 
   const name = member[0].toLowerCase();
 
@@ -1483,20 +1362,15 @@ search.addEventListener("input",()=>{
 
  });
 
- currentPage=1;
+ render(filtered);
 
- render();
-
-});
+}
 
 
-/* SEARCH BUTTON */
+search.addEventListener("input",performSearch);
 
-document.querySelector(".search-btn").onclick=()=>{
-
- search.dispatchEvent(new Event("input"));
-
-};
+document.querySelector(".search-btn")
+.addEventListener("click",performSearch);
 
 
 /* =========================================
@@ -1511,7 +1385,7 @@ document.getElementById("total").textContent =
    INITIAL LOAD
 ========================================= */
 
-render();
+render(members);
 
 </script>
 
